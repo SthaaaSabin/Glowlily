@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - GlowLilly_ | Shine Bright, Wear Right</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0d1117;
+            color: #e0e0e0;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #1a1a1a;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #00BCD4;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #00BCD4;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: #00BCD4;
+        }
+
+        nav a.active {
+            color: #00BCD4;
+            border-bottom: 2px solid #00BCD4;
+            padding-bottom: 0.5rem;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .user-icon-link {
+            font-size: 1.5rem;
+            text-decoration: none;
+            color: #00BCD4;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .user-icon-link:hover {
+            transform: scale(1.2);
+            color: #00a8c4;
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 3rem 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            border-bottom: 1px solid #00BCD4;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #00BCD4;
+        }
+
+        .page-header p {
+            color: #b0b0b0;
+            font-size: 1rem;
+        }
+
+        /* Filters & Search Section */
+        .filters-section {
+            padding: 2rem;
+            background-color: #1a1a1a;
+            border-bottom: 1px solid #333;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            max-width: 500px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 0.8rem;
+            background-color: #2a2a2a;
+            border: 1px solid #00BCD4;
+            border-radius: 4px;
+            color: #e0e0e0;
+            font-size: 1rem;
+        }
+
+        .search-box input::placeholder {
+            color: #888;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #00BCD4;
+            box-shadow: 0 0 10px rgba(0, 188, 212, 0.3);
+        }
+
+        .search-btn {
+            padding: 0.8rem 1.5rem;
+            background-color: #00BCD4;
+            color: #0d1117;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            background-color: #00a8c4;
+        }
+
+        /* Filter Buttons */
+        .filter-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.2rem;
+            background-color: #2a2a2a;
+            color: #e0e0e0;
+            border: 1px solid #444;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover {
+            border-color: #00BCD4;
+            color: #00BCD4;
+        }
+
+        .filter-btn.active {
+            background-color: #00BCD4;
+            color: #0d1117;
+            border-color: #00BCD4;
+        }
+
+        /* Products Section */
+        .products-container {
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            border-color: #00BCD4;
+            box-shadow: 0 0 20px rgba(0, 188, 212, 0.2);
+            transform: translateY(-8px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #00BCD4;
+            color: #0d1117;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #00BCD4;
+        }
+
+        .product-category {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .product-desc {
+            font-size: 0.9rem;
+            color: #b0b0b0;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            color: #00BCD4;
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .stars {
+            color: #FFD700;
+        }
+
+        .review-count {
+            color: #888;
+        }
+
+        .product-buttons {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .view-btn, .order-btn {
+            flex: 1;
+            padding: 0.7rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .view-btn {
+            background-color: #2a2a2a;
+            color: #00BCD4;
+            border: 1px solid #00BCD4;
+        }
+
+        .view-btn:hover {
+            background-color: #00BCD4;
+            color: #0d1117;
+        }
+
+        .order-btn {
+            background-color: #00BCD4;
+            color: #0d1117;
+        }
+
+        .order-btn:hover {
+            background-color: #00a8c4;
+            box-shadow: 0 5px 15px rgba(0, 188, 212, 0.3);
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: #b0b0b0;
+        }
+
+        .no-results p {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .reset-btn {
+            background-color: #00BCD4;
+            color: #0d1117;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .reset-btn:hover {
+            background-color: #00a8c4;
+        }
+
+        /* Contact Section */
+        #contact {
+            background-color: #1a1a1a;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid #00BCD4;
+        }
+
+        #contact h2 {
+            font-size: 2rem;
+            color: #00BCD4;
+            margin-bottom: 1.5rem;
+        }
+
+        #contact p {
+            color: #b0b0b0;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            background-color: #2a2a2a;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+
+        .contact-item-icon {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .contact-item h3 {
+            color: #00BCD4;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item p {
+            color: #b0b0b0;
+            margin-bottom: 1rem;
+        }
+
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #20ba58;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0d1117;
+            border-top: 1px solid #00BCD4;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #00BCD4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00BCD4;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background-color: #00BCD4;
+            color: #0d1117;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .logo {
+                flex: 1 1 100%;
+            }
+
+            nav {
+                flex: 1 1 100%;
+                gap: 1rem;
+                font-size: 0.8rem;
+            }
+
+            .auth-buttons {
+                gap: 0.5rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .filter-buttons {
+                justify-content: center;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1rem;
+            }
+
+            .product-image {
+                height: 200px;
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="../index.html" class="logo">✨ GlowLilly_</a>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="products.html" class="active">Products</a>
+            <a href="about.html">About Us</a>
+            <a href="#contact">Contact Us</a>
+        </nav>
+        <div class="auth-buttons">
+            <a href="auth.html" class="user-icon-link" title="Login / Sign Up">👤</a>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>All Products</h1>
+        <p>Browse our complete collection of luxury ornaments and fashion items</p>
+    </section>
+
+    <!-- Filters & Search -->
+    <section class="filters-section">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search products... (e.g., necklace, ring, bracelet)">
+            <button class="search-btn" onclick="filterProducts()">Search</button>
+        </div>
+        
+        <div style="margin-bottom: 1rem;">
+            <p style="color: #888; font-size: 0.9rem; margin-bottom: 0.8rem;">Filter by Category:</p>
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterByCategory('all')">All</button>
+                <button class="filter-btn" onclick="filterByCategory('bangles')">Bangles</button>
+                <button class="filter-btn" onclick="filterByCategory('earrings')">Earrings</button>
+                <button class="filter-btn" onclick="filterByCategory('necklace')">Necklaces</button>
+                <button class="filter-btn" onclick="filterByCategory('bracelet')">Bracelets</button>
+                <button class="filter-btn" onclick="filterByCategory('hair')">Hair Accessories</button>
+                <button class="filter-btn" onclick="filterByCategory('sets')">Sets</button>
+                <button class="filter-btn" onclick="filterByCategory('accessories')">Accessories</button>
+            </div>
+        </div>
+
+        <div>
+            <p style="color: #888; font-size: 0.9rem; margin-bottom: 0.8rem;">Filter by Price:</p>
+            <div class="filter-buttons">
+                <button class="filter-btn" onclick="filterByPrice('all')">All Prices</button>
+                <button class="filter-btn" onclick="filterByPrice('under100')">Under Rs. 100</button>
+                <button class="filter-btn" onclick="filterByPrice('100-300')">Rs. 100 - 300</button>
+                <button class="filter-btn" onclick="filterByPrice('300-500')">Rs. 300 - 500</button>
+                <button class="filter-btn" onclick="filterByPrice('above500')">Above Rs. 500</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products-container">
+        <div class="product-grid" id="productGrid">
+            <!-- Products will be inserted here by JavaScript -->
+        </div>
+        <div id="noResults" class="no-results" style="display: none;">
+            <p>No products found matching your search.</p>
+            <button class="reset-btn" onclick="resetFilters()">Reset Filters</button>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>Get In Touch With Us</h2>
+        <p>Have questions? We'd love to hear from you! Contact us via WhatsApp or email.</p>
+        
+        <div class="contact-info">
+            <div class="contact-item">
+                <div class="contact-item-icon">📱</div>
+                <h3>WhatsApp</h3>
+                <p>977-9702095764</p>
+                <button class="whatsapp-btn" onclick="contactWhatsApp()">Message Us</button>
+            </div>
+            <div class="contact-item">
+                <div class="contact-item-icon">📧</div>
+                <h3>Email</h3>
+                <p>glowlilly.1@gmail.com</p>
+                <a href="mailto:glowlilly.1@gmail.com" style="color: #00BCD4; text-decoration: none; font-weight: bold;">Send Email →</a>
+            </div>
+            <div class="contact-item">
+                <div class="contact-item-icon">🕐</div>
+                <h3>Business Hours</h3>
+                <p style="margin-bottom: 0.5rem;">Mon-Fri: 10 AM - 6 PM<br>Sat-Sun: 11 AM - 4 PM</p>
+                <p style="color: #888; font-size: 0.85rem;">Gorkha, Nepal</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p style="color: #00BCD4; font-size: 1.1rem;">GlowLilly_ - Shine Bright, Wear Right</p>
+        <p style="margin: 0.5rem 0;">Premium Ornaments & Fashion</p>
+        <div class="social-links">
+            <a href="#" class="social-icon">f</a>
+            <a href="#" class="social-icon">in</a>
+            <a href="#" class="social-icon">ig</a>
+            <a href="#" class="social-icon">yt</a>
+        </div>
+        <div style="margin-top: 1.5rem; color: #b0b0b0; font-size: 0.9rem;">
+            <p>📱 Contact: Message us on WhatsApp</p>
+            <p>🚚 Delivery: Within 3 Days | 📦 Free Shipping on orders above Rs. 500</p>
+            <p>&copy; 2025 GlowLilly_. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Product Database - GlowLilly_ Real Products
+        const allProducts = [
+            {
+                id: 1,
+                name: "Metal Chura",
+                category: "bangles",
+                price: 200,
+                emoji: "💍",
+                description: "Premium metal chura set, perfect for traditional occasions",
+                rating: 4.8,
+                reviews: 24,
+                unit: "Dozen"
+            },
+            {
+                id: 2,
+                name: "Metal Chura (Economy)",
+                category: "bangles",
+                price: 110,
+                emoji: "💍",
+                description: "Affordable metal chura set with elegant design",
+                rating: 4.6,
+                reviews: 18,
+                unit: "Dozen"
+            },
+            {
+                id: 3,
+                name: "Sari Set Chura",
+                category: "bangles",
+                price: 360,
+                emoji: "👑",
+                description: "Complete sari set chura for special occasions",
+                rating: 4.9,
+                reviews: 32,
+                unit: "Set"
+            },
+            {
+                id: 4,
+                name: "Bangol",
+                category: "bangles",
+                price: 100,
+                emoji: "💎",
+                description: "Traditional bangol set with beautiful finish",
+                rating: 4.7,
+                reviews: 15,
+                unit: "Dozen"
+            },
+            {
+                id: 5,
+                name: "Churi Set Mixture",
+                category: "bangles",
+                price: 50,
+                emoji: "✨",
+                description: "Mixed churi set with variety of designs",
+                rating: 4.5,
+                reviews: 22,
+                unit: "2 pcs"
+            },
+            {
+                id: 6,
+                name: "Jhumka Churi (Bangol)",
+                category: "earrings",
+                price: 250,
+                emoji: "⭐",
+                description: "Elegant jhumka style churi bangol",
+                rating: 4.8,
+                reviews: 19,
+                unit: "2 pcs"
+            },
+            {
+                id: 7,
+                name: "Jhumka Churi Normal",
+                category: "earrings",
+                price: 300,
+                emoji: "🎀",
+                description: "Classic jhumka churi in complete packet",
+                rating: 4.7,
+                reviews: 28,
+                unit: "Per Packet"
+            },
+            {
+                id: 8,
+                name: "Tops",
+                category: "earrings",
+                price: 80,
+                emoji: "💫",
+                description: "Simple and elegant tops earrings set",
+                rating: 4.6,
+                reviews: 20,
+                unit: "Per Set"
+            },
+            {
+                id: 9,
+                name: "Locket (2 Design)",
+                category: "necklace",
+                price: 500,
+                emoji: "🔗",
+                description: "Beautiful locket with 2 design options",
+                rating: 4.9,
+                reviews: 25,
+                unit: "pc"
+            },
+            {
+                id: 10,
+                name: "Locket (3 Design)",
+                category: "necklace",
+                price: 450,
+                emoji: "🔗",
+                description: "Stunning locket with 3 design variations",
+                rating: 4.8,
+                reviews: 23,
+                unit: "pc"
+            },
+            {
+                id: 11,
+                name: "Bracelet",
+                category: "bracelet",
+                price: 450,
+                emoji: "💎",
+                description: "Elegant bracelet with premium finish",
+                rating: 4.7,
+                reviews: 30,
+                unit: "pc"
+            },
+            {
+                id: 12,
+                name: "Sari Jhumka",
+                category: "earrings",
+                price: 350,
+                emoji: "⭐",
+                description: "Traditional sari jhumka earrings",
+                rating: 4.9,
+                reviews: 27,
+                unit: "pc"
+            },
+            {
+                id: 13,
+                name: "Sari Clippin",
+                category: "accessories",
+                price: 80,
+                emoji: "📌",
+                description: "Practical sari clipping with beautiful design",
+                rating: 4.5,
+                reviews: 15,
+                unit: "pc"
+            },
+            {
+                id: 14,
+                name: "Hair Jhumka Set",
+                category: "hair",
+                price: 650,
+                emoji: "👑",
+                description: "Complete hair jhumka set for special occasions",
+                rating: 4.9,
+                reviews: 21,
+                unit: "Set"
+            },
+            {
+                id: 15,
+                name: "Kutthi Kangana",
+                category: "bracelet",
+                price: 300,
+                emoji: "💍",
+                description: "Traditional kutthi kangana design",
+                rating: 4.7,
+                reviews: 18,
+                unit: "pc"
+            },
+            {
+                id: 16,
+                name: "Hair Kata (Small)",
+                category: "hair",
+                price: 60,
+                emoji: "🎀",
+                description: "Small hair kata for everyday use",
+                rating: 4.6,
+                reviews: 12,
+                unit: "pc"
+            },
+            {
+                id: 17,
+                name: "Gift Box",
+                category: "accessories",
+                price: 80,
+                emoji: "🎁",
+                description: "Beautiful gift box for jewelry packaging",
+                rating: 4.8,
+                reviews: 16,
+                unit: "pc"
+            },
+            {
+                id: 18,
+                name: "Metalic Bracelet",
+                category: "bracelet",
+                price: 250,
+                emoji: "💎",
+                description: "Stylish metallic bracelet design",
+                rating: 4.7,
+                reviews: 22,
+                unit: "pc"
+            },
+            {
+                id: 19,
+                name: "Metalic Gold Org.",
+                category: "bracelet",
+                price: 400,
+                emoji: "✨",
+                description: "Premium metallic gold original finish",
+                rating: 4.9,
+                reviews: 28,
+                unit: "pc"
+            },
+            {
+                id: 20,
+                name: "Pendura Bracelet",
+                category: "bracelet",
+                price: 300,
+                emoji: "💫",
+                description: "Elegant pendura style bracelet",
+                rating: 4.6,
+                reviews: 19,
+                unit: "pc"
+            },
+            {
+                id: 21,
+                name: "Kundan Jhumka",
+                category: "earrings",
+                price: 400,
+                emoji: "⭐",
+                description: "Traditional kundan jhumka earrings",
+                rating: 4.9,
+                reviews: 26,
+                unit: "pc"
+            },
+            {
+                id: 22,
+                name: "Radha Krishna Jhumka",
+                category: "earrings",
+                price: 150,
+                emoji: "🌟",
+                description: "Spiritual Radha Krishna design jhumka",
+                rating: 4.7,
+                reviews: 20,
+                unit: "pc"
+            },
+            {
+                id: 23,
+                name: "Chanda Jhumka",
+                category: "earrings",
+                price: 150,
+                emoji: "🌙",
+                description: "Beautiful chanda (moon) jhumka design",
+                rating: 4.6,
+                reviews: 17,
+                unit: "pc"
+            },
+            {
+                id: 24,
+                name: "Diamond Bracelet",
+                category: "bracelet",
+                price: 400,
+                emoji: "💎",
+                description: "Sparkling diamond bracelet design",
+                rating: 4.9,
+                reviews: 31,
+                unit: "pc"
+            },
+            {
+                id: 25,
+                name: "Charming Bracelet",
+                category: "bracelet",
+                price: 600,
+                emoji: "✨",
+                description: "Premium charming bracelet with elegant look",
+                rating: 4.9,
+                reviews: 24,
+                unit: "pc"
+            },
+            {
+                id: 26,
+                name: "Cherry Chimti (Clip)",
+                category: "hair",
+                price: 250,
+                emoji: "🍒",
+                description: "Cute cherry design chimti hair clip",
+                rating: 4.7,
+                reviews: 15,
+                unit: "pc"
+            },
+            {
+                id: 27,
+                name: "Jewellery Set",
+                category: "sets",
+                price: 900,
+                emoji: "👑",
+                description: "Complete jewelry set for special occasions",
+                rating: 5.0,
+                reviews: 35,
+                unit: "Set"
+            },
+            {
+                id: 28,
+                name: "Barbie Kata",
+                category: "hair",
+                price: 200,
+                emoji: "🎀",
+                description: "Adorable barbie style hair kata",
+                rating: 4.8,
+                reviews: 18,
+                unit: "pc"
+            },
+            {
+                id: 29,
+                name: "Hair Clutter Simple",
+                category: "hair",
+                price: 120,
+                emoji: "💫",
+                description: "Simple and elegant hair clutter",
+                rating: 4.6,
+                reviews: 14,
+                unit: "pc"
+            },
+            {
+                id: 30,
+                name: "Evil Eye Top",
+                category: "earrings",
+                price: 400,
+                emoji: "👁️",
+                description: "Protective evil eye design tops",
+                rating: 4.8,
+                reviews: 22,
+                unit: "pc"
+            },
+            {
+                id: 31,
+                name: "Moti Mala 3 Layer",
+                category: "necklace",
+                price: 400,
+                emoji: "📿",
+                description: "Beautiful 3 layer moti mala necklace",
+                rating: 4.9,
+                reviews: 29,
+                unit: "pc"
+            },
+            {
+                id: 32,
+                name: "Moti Mala Golden Full",
+                category: "necklace",
+                price: 200,
+                emoji: "📿",
+                description: "Full golden moti mala design",
+                rating: 4.7,
+                reviews: 21,
+                unit: "pc"
+            },
+            {
+                id: 33,
+                name: "Moti Mala Little",
+                category: "necklace",
+                price: 150,
+                emoji: "📿",
+                description: "Delicate little moti mala",
+                rating: 4.6,
+                reviews: 16,
+                unit: "pc"
+            },
+            {
+                id: 34,
+                name: "Moti Mala Big",
+                category: "necklace",
+                price: 200,
+                emoji: "📿",
+                description: "Big and bold moti mala design",
+                rating: 4.8,
+                reviews: 23,
+                unit: "pc"
+            },
+            {
+                id: 35,
+                name: "Moti Mala Small",
+                category: "necklace",
+                price: 100,
+                emoji: "📿",
+                description: "Small and elegant moti mala",
+                rating: 4.5,
+                reviews: 19,
+                unit: "pc"
+            },
+            {
+                id: 36,
+                name: "Metal Kata (Flower)",
+                category: "hair",
+                price: 250,
+                emoji: "🌸",
+                description: "Beautiful flower design metal kata",
+                rating: 4.8,
+                reviews: 20,
+                unit: "pc"
+            },
+            {
+                id: 37,
+                name: "Golden Chimti",
+                category: "hair",
+                price: 250,
+                emoji: "✨",
+                description: "Premium golden chimti hair clip",
+                rating: 4.7,
+                reviews: 17,
+                unit: "pc"
+            },
+            {
+                id: 38,
+                name: "Golden Top",
+                category: "earrings",
+                price: 100,
+                emoji: "💫",
+                description: "Classic golden top earrings",
+                rating: 4.6,
+                reviews: 15,
+                unit: "pc"
+            },
+            {
+                id: 39,
+                name: "3 Pcs Set",
+                category: "sets",
+                price: 150,
+                emoji: "🎁",
+                description: "Convenient 3 pieces jewelry set",
+                rating: 4.7,
+                reviews: 18,
+                unit: "pc"
+            }
+        ];
+
+        let filteredProducts = [...allProducts];
+        let currentCategory = 'all';
+        let currentPriceRange = 'all';
+
+        // Display Products - LOAD IMMEDIATELY
+        window.addEventListener('load', function() {
+            displayProducts(allProducts);
+        });
+
+        function displayProducts(products) {
+            const productGrid = document.getElementById('productGrid');
+            const noResults = document.getElementById('noResults');
+
+            if (products.length === 0) {
+                productGrid.innerHTML = '';
+                noResults.style.display = 'block';
+                return;
+            }
+
+            noResults.style.display = 'none';
+            productGrid.innerHTML = products.map(product => `
+                <div class="product-card">
+                    <div class="product-image">
+                        ${product.emoji}
+                        <div class="product-badge">New</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-desc">${product.description}</div>
+                        <div class="product-price">Rs. ${product.price} / ${product.unit}</div>
+                        <div class="rating">
+                            <span class="stars">⭐ ${product.rating}</span>
+                            <span class="review-count">(${product.reviews} reviews)</span>
+                        </div>
+                        <div class="product-buttons">
+                            <button class="view-btn" onclick="window.location.href='../product-detail.html?id=${product.id}'">View Details</button>
+                            <button class="order-btn" onclick="orderWhatsApp('${product.name}', ${product.price}, '${product.unit}')">Order</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter by Category
+        function filterByCategory(category) {
+            currentCategory = category;
+            applyFilters();
+            
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach((btn, index) => {
+                if (index <= 5) {
+                    btn.classList.remove('active');
+                }
+            });
+            event.target.classList.add('active');
+        }
+
+        // Filter by Price
+        function filterByPrice(range) {
+            currentPriceRange = range;
+            applyFilters();
+            
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach((btn, index) => {
+                if (index > 5) {
+                    btn.classList.remove('active');
+                }
+            });
+            event.target.classList.add('active');
+        }
+
+        // Apply all filters
+        function applyFilters() {
+            let products = allProducts;
+
+            // Filter by category
+            if (currentCategory !== 'all') {
+                products = products.filter(p => p.category === currentCategory);
+            }
+
+            // Filter by price
+            if (currentPriceRange === 'under100') {
+                products = products.filter(p => p.price < 100);
+            } else if (currentPriceRange === '100-300') {
+                products = products.filter(p => p.price >= 100 && p.price <= 300);
+            } else if (currentPriceRange === '300-500') {
+                products = products.filter(p => p.price >= 300 && p.price <= 500);
+            } else if (currentPriceRange === 'above500') {
+                products = products.filter(p => p.price > 500);
+            }
+
+            // Filter by search
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            if (searchTerm) {
+                products = products.filter(p => 
+                    p.name.toLowerCase().includes(searchTerm) || 
+                    p.description.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            filteredProducts = products;
+            displayProducts(filteredProducts);
+        }
+
+        // Search products
+        function filterProducts() {
+            applyFilters();
+        }
+
+        // Search on Enter key
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        filterProducts();
+                    }
+                });
+            }
+        });
+
+        // Reset filters
+        function resetFilters() {
+            currentCategory = 'all';
+            currentPriceRange = 'all';
+            document.getElementById('searchInput').value = '';
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.filter-btn')[0].classList.add('active');
+            displayProducts(allProducts);
+        }
+
+        // WhatsApp Order Function - FIXED
+        function orderWhatsApp(productName, productPrice) {
+            const whatsappNumber = "9779702095764"; // Your WhatsApp number
+            const message = `Hi GlowLilly_! 
+
+I want to order: *${productName}*
+Price: Rs. ${productPrice}
+
+Please provide details and confirm availability.`;
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            window.open(whatsappURL, '_blank');
+        }
+
+        // Contact WhatsApp
+        function contactWhatsApp() {
+            const whatsappNumber = "9779702095764";
+            const message = "Hi GlowLilly_! I have a question about your products. Can you help me?";
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            window.open(whatsappURL, '_blank');
+        }
+
+        // Smooth scroll for Contact Us link
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactLinks = document.querySelectorAll('a[href="#contact"]');
+            contactLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const contactSection = document.getElementById('contact');
+                    if (contactSection) {
+                        contactSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

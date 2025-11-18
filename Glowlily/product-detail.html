@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - GlowLilly_</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0d1117;
+            color: #e0e0e0;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Header */
+        header {
+            background-color: #1a1a1a;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #00BCD4;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #00BCD4;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: #00BCD4;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .user-icon-link {
+            font-size: 1.5rem;
+            text-decoration: none;
+            color: #00BCD4;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .user-icon-link:hover {
+            transform: scale(1.2);
+            color: #00a8c4;
+        }
+
+        /* Product Detail */
+        .product-detail-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .breadcrumb {
+            color: #888;
+            margin-bottom: 2rem;
+        }
+
+        .breadcrumb a {
+            color: #00BCD4;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .product-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            background-color: #1a1a1a;
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+
+        .product-image-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            border: 2px solid #00BCD4;
+            animation: fadeInImage 0.5s ease-in-out;
+        }
+
+        @keyframes fadeInImage {
+            0% { opacity: 0; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .gallery-carousel {
+            display: flex;
+            gap: 0.5rem;
+            overflow: visible;
+            border-radius: 4px;
+        }
+
+        .gallery {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .gallery-img {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            border: 2px solid #333;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .gallery-img:hover {
+            border-color: #00BCD4;
+            transform: scale(1.1);
+        }
+
+        .gallery-img.active {
+            border-color: #00BCD4;
+            box-shadow: 0 0 15px rgba(0, 188, 212, 0.5);
+        }
+
+        .product-info-section h1 {
+            font-size: 2rem;
+            color: #00BCD4;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-category {
+            color: #888;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stars {
+            color: #FFD700;
+            font-size: 1.2rem;
+        }
+
+        .review-count {
+            color: #888;
+        }
+
+        .price {
+            font-size: 2rem;
+            color: #00BCD4;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+
+        .description {
+            color: #b0b0b0;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .features {
+            margin-bottom: 2rem;
+        }
+
+        .features h3 {
+            color: #00BCD4;
+            margin-bottom: 1rem;
+        }
+
+        .features ul {
+            list-style: none;
+            color: #b0b0b0;
+        }
+
+        .features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .features li:before {
+            content: "✓ ";
+            color: #00BCD4;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .order-button {
+            width: 100%;
+            padding: 1rem;
+            background-color: #00BCD4;
+            color: #0d1117;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+
+        .order-button:hover {
+            background-color: #00a8c4;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 188, 212, 0.3);
+        }
+
+        .back-button {
+            width: 100%;
+            padding: 1rem;
+            background-color: #2a2a2a;
+            color: #00BCD4;
+            border: 1px solid #00BCD4;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background-color: #00BCD4;
+            color: #0d1117;
+        }
+
+        .customization {
+            background-color: #2a2a2a;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .customization h3 {
+            color: #00BCD4;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: #00BCD4;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: #1a1a1a;
+            border: 1px solid #444;
+            border-radius: 4px;
+            color: #e0e0e0;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            border-top: 1px solid #00BCD4;
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #00BCD4;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a, .footer-section p {
+            color: #b0b0b0;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .footer-section a:hover {
+            color: #00BCD4;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #333;
+            padding-top: 1rem;
+            color: #888;
+        }
+
+        @media (max-width: 768px) {
+            .product-detail {
+                grid-template-columns: 1fr;
+            }
+
+            .main-image {
+                height: 300px;
+                font-size: 4rem;
+            }
+
+            header {
+                flex-wrap: wrap;
+            }
+
+            .logo {
+                flex: 1 1 100%;
+            }
+
+            nav {
+                flex: 1 1 100%;
+                gap: 1rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="../index.html" class="logo">✨ GlowLilly_</a>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../pages/products.html">Products</a>
+            <a href="../pages/about.html">About Us</a>
+            <a href="../pages/about.html#contact">Contact Us</a>
+        </nav>
+        <div class="auth-buttons">
+            <a href="../pages/auth.html" class="user-icon-link" title="Login / Sign Up">👤</a>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="product-detail-container">
+        <div class="breadcrumb">
+            <a href="../index.html">Home</a> → 
+            <a href="../pages/products.html">Products</a> → 
+            <span id="breadcrumbName">Product</span>
+        </div>
+
+        <!-- Product Detail -->
+        <div class="product-detail">
+            <!-- Left: Images -->
+            <div class="product-image-section">
+                <div class="main-image" id="mainImage">💍</div>
+                <div class="gallery-carousel">
+                    <div class="gallery" id="gallery"></div>
+                </div>
+            </div>
+
+            <!-- Right: Info -->
+            <div class="product-info-section">
+                <div class="product-category" id="category">Ornament</div>
+                <h1 id="productName">Product Name</h1>
+                
+                <div class="rating">
+                    <span class="stars" id="stars">⭐ 4.8</span>
+                    <span class="review-count" id="reviews">(24 reviews)</span>
+                </div>
+
+                <div class="price" id="price">Rs. 2,500</div>
+
+                <div class="description" id="description">Product description goes here</div>
+
+                <!-- Customization -->
+                <div class="customization">
+                    <h3>Customize Your Order</h3>
+                    <div class="form-group">
+                        <label>Color</label>
+                        <select>
+                            <option>Gold</option>
+                            <option>Silver</option>
+                            <option>Rose Gold</option>
+                            <option>Platinum</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Size</label>
+                        <input type="text" placeholder="Enter size (e.g., S, M, L)">
+                    </div>
+                    <div class="form-group">
+                        <label>Special Notes</label>
+                        <input type="text" placeholder="Add any special requirements">
+                    </div>
+                </div>
+
+                <!-- Features -->
+                <div class="features">
+                    <h3>Features</h3>
+                    <ul>
+                        <li>Premium Quality Materials</li>
+                        <li>Handcrafted Design</li>
+                        <li>Customizable Options</li>
+                        <li>Free Shipping on Orders Above Rs. 500</li>
+                        <li>3-Day Delivery Guarantee</li>
+                    </ul>
+                </div>
+
+                <!-- Buttons -->
+                <button class="order-button" onclick="orderNow()">Order on WhatsApp</button>
+                <button class="back-button" onclick="window.history.back()">← Back to Products</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="../index.html">Home</a>
+                <a href="../pages/products.html">Products</a>
+                <a href="../pages/about.html">About Us</a>
+                <a href="../pages/about.html#contact">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h3>Policies</h3>
+                <a href="#" onclick="alert('Shipping Policy: Free shipping on orders above Rs. 500. Delivery within 3 days.')">Shipping Policy</a>
+                <a href="#" onclick="alert('Return Policy: 7 days money-back guarantee on unsatisfactory items.')">Return Policy</a>
+                <a href="#" onclick="alert('Privacy Policy: We protect your data and never share with third parties.')">Privacy Policy</a>
+                <a href="#" onclick="alert('Terms & Conditions: By using our site, you agree to our terms.')">Terms & Conditions</a>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <a href="../pages/about.html#contact">Contact Us</a>
+                <a href="#" onclick="alert('FAQ: Common questions about our products and services.')">FAQ</a>
+                <a href="#" onclick="alert('We respond within 24 hours to all queries.')">Help Center</a>
+                <a href="#" onclick="alert('Email: glowlilly.1@gmail.com\\nWhatsApp: 977-9702095764')">Customer Support</a>
+            </div>
+            <div class="footer-section">
+                <h3>About GlowLilly_</h3>
+                <p>Premium ornaments and fashion items crafted with care. Shine Bright, Wear Right!</p>
+                <p style="margin-top: 1rem;">📍 Bharatpur, Nepal</p>
+               <p>📞 977-9702095764</p>
+                <p>📧 glowlilly@email.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 GlowLilly_. All rights reserved. | Designed & Developed with ❤️</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sample product data - in real app, would come from URL/backend
+        const products = {
+            1: {
+                name: "Elegant Necklace",
+                category: "necklace",
+                price: 2500,
+                emoji: "💍",
+                description: "Premium ornamental necklace with intricate design. Perfect for daily wear or special occasions. Made with finest materials and expert craftsmanship. Features delicate detailing and a comfortable fit.",
+                rating: 4.8,
+                reviews: 24,
+                features: [
+                    "Premium Quality Materials",
+                    "Handcrafted Design",
+                    "Customizable Length",
+                    "Free Shipping on Orders Above Rs. 500",
+                    "3-Day Delivery Guarantee"
+                ]
+            },
+            2: {
+                name: "Royal Tiara",
+                category: "tiara",
+                price: 8500,
+                emoji: "👑",
+                description: "Luxurious tiara perfect for special occasions, weddings, and celebrations. Features exquisite crystals and premium finish. A statement piece that adds elegance and sophistication to any outfit.",
+                rating: 4.9,
+                reviews: 18,
+                features: [
+                    "Exquisite Crystal Work",
+                    "Premium Gold Plating",
+                    "Adjustable Band",
+                    "Perfect for Weddings",
+                    "Lifetime Warranty"
+                ]
+            },
+            3: {
+                name: "Diamond Bracelet",
+                category: "bracelet",
+                price: 4200,
+                emoji: "💎",
+                description: "Stunning bracelet with sparkling stones and elegant design. A timeless piece that complements any outfit. Made with precision and attention to detail. Features comfortable clasp for easy wearing.",
+                rating: 4.7,
+                reviews: 32,
+                features: [
+                    "Sparkling Cubic Zirconia",
+                    "Sterling Silver Base",
+                    "Adjustable Size",
+                    "Anti-Tarnish Coating",
+                    "Elegant Packaging"
+                ]
+            },
+            4: {
+                name: "Fashion Earrings",
+                category: "earring",
+                price: 1800,
+                emoji: "✨",
+                description: "Contemporary earrings to elevate any look. Available in multiple styles and colors. Lightweight and comfortable for all-day wear. Perfect for both casual and formal occasions.",
+                rating: 4.6,
+                reviews: 15,
+                features: [
+                    "Lightweight Design",
+                    "Comfortable Fit",
+                    "Multiple Color Options",
+                    "Hypoallergenic Material",
+                    "Easy to Clean"
+                ]
+            },
+            5: {
+                name: "Gold Ring Set",
+                category: "ring",
+                price: 3500,
+                emoji: "💍",
+                description: "Elegant gold ring set for any occasion. Features premium craftsmanship and luxurious finish. Perfect as a gift or personal collection. Includes matching ring set with beautiful design.",
+                rating: 4.8,
+                reviews: 22,
+                features: [
+                    "Genuine Gold Plating",
+                    "Premium Design",
+                    "Perfect Gift Option",
+                    "Includes Gift Box",
+                    "Size Exchange Available"
+                ]
+            },
+            6: {
+                name: "Silver Necklace",
+                category: "necklace",
+                price: 1500,
+                emoji: "🔗",
+                description: "Sleek silver necklace with modern design. Perfect for minimalist fashion lovers. Features polished silver finish and comfortable chain length. A versatile piece that works with any style.",
+                rating: 4.5,
+                reviews: 19,
+                features: [
+                    "Pure Silver Finish",
+                    "Modern Minimalist Design",
+                    "Adjustable Chain Length",
+                    "Lightweight",
+                    "Perfect for Daily Wear"
+                ]
+            },
+            7: {
+                name: "Charm Bracelet",
+                category: "bracelet",
+                price: 2800,
+                emoji: "🎀",
+                description: "Customizable charm bracelet with multiple options. Add your own charms to create a unique piece. Features sturdy base and comfortable fit. Perfect for collecting memories and special moments.",
+                rating: 4.7,
+                reviews: 28,
+                features: [
+                    "Customizable Charms",
+                    "Expandable Design",
+                    "Multiple Charm Options",
+                    "Secure Clasp",
+                    "Perfect Keepsake"
+                ]
+            },
+            8: {
+                name: "Pearl Earrings",
+                category: "earring",
+                price: 3200,
+                emoji: "⭐",
+                description: "Elegant pearl earrings for formal events and special occasions. Features genuine pearl with premium setting. A sophisticated choice that adds timeless beauty. Perfect for weddings and celebrations.",
+                rating: 4.9,
+                reviews: 20,
+                features: [
+                    "Genuine Pearl",
+                    "Premium Metal Setting",
+                    "Secure Backing",
+                    "Perfect for Formal Events",
+                    "Certificate of Authenticity"
+                ]
+            }
+        };
+
+        // Get product ID from URL or default to 1
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id') || '1';
+        const product = products[productId];
+
+        // Load product details
+        window.addEventListener('load', function() {
+            if (product) {
+                document.getElementById('productName').textContent = product.name;
+                document.getElementById('category').textContent = product.category.toUpperCase();
+                document.getElementById('price').textContent = `Rs. ${product.price.toLocaleString()}`;
+                document.getElementById('description').textContent = product.description;
+                document.getElementById('mainImage').textContent = product.emoji;
+                document.getElementById('stars').textContent = `⭐ ${product.rating}`;
+                document.getElementById('reviews').textContent = `(${product.reviews} reviews)`;
+                document.getElementById('breadcrumbName').textContent = product.name;
+                
+                // Load gallery with carousel animation
+                const gallery = document.getElementById('gallery');
+                gallery.innerHTML = '';
+                
+                // Create 5 images for carousel
+                for (let i = 0; i < 5; i++) {
+                    const img = document.createElement('div');
+                    img.className = 'gallery-img' + (i === 0 ? ' active' : '');
+                    img.textContent = product.emoji;
+                    img.onclick = () => selectImage(i);
+                    gallery.appendChild(img);
+                }
+                
+                // Start carousel auto-rotation
+                startCarousel();
+                
+                // Load features
+                const featuresUL = document.querySelector('.features ul');
+                featuresUL.innerHTML = '';
+                product.features.forEach(feature => {
+                    const li = document.createElement('li');
+                    li.textContent = feature;
+                    featuresUL.appendChild(li);
+                });
+            }
+        });
+
+        function orderNow() {
+            const whatsappNumber = "9779702095764";
+            const message = `Hi GlowLilly_! I want to order: ${product.name} (Rs. ${product.price}). Please provide details and confirm availability.`;
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            window.open(whatsappURL, '_blank');
+        }
+
+        let carouselInterval;
+        let currentImageIndex = 0;
+
+        // Carousel auto-rotation function
+        function startCarousel() {
+            carouselInterval = setInterval(() => {
+                const gallery = document.getElementById('gallery');
+                const images = gallery.querySelectorAll('.gallery-img');
+                
+                if (images.length > 0) {
+                    // Remove active from all
+                    images.forEach(img => img.classList.remove('active'));
+                    
+                    // Move to next image
+                    currentImageIndex = (currentImageIndex + 1) % images.length;
+                    images[currentImageIndex].classList.add('active');
+                    
+                    // Update main image
+                    document.getElementById('mainImage').textContent = product.emoji;
+                }
+            }, 3000); // Change every 3 seconds
+        }
+
+        function selectImage(index) {
+            const gallery = document.getElementById('gallery');
+            const images = gallery.querySelectorAll('.gallery-img');
+            
+            // Remove active from all
+            images.forEach(img => img.classList.remove('active'));
+            
+            // Add active to selected
+            images[index].classList.add('active');
+            currentImageIndex = index;
+            
+            // Update main image
+            document.getElementById('mainImage').textContent = product.emoji;
+            
+            // Reset carousel timer
+            clearInterval(carouselInterval);
+            startCarousel();
+        }
+    </script>
+</body>
+</html>

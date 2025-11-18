@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowLilly_ - Shine Bright, Wear Right</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0d1117;
+            color: #e0e0e0;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #1a1a1a;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #00BCD4;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #00BCD4;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: #00BCD4;
+        }
+
+        nav a.active {
+            color: #00BCD4;
+            border-bottom: 2px solid #00BCD4;
+            padding-bottom: 0.5rem;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .user-icon-link {
+            font-size: 1.5rem;
+            text-decoration: none;
+            color: #00BCD4;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .user-icon-link:hover {
+            transform: scale(1.2);
+            color: #00a8c4;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            min-height: 600px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #00BCD4, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: #b0b0b0;
+            max-width: 500px;
+        }
+
+        .shop-btn {
+            display: inline-block;
+            background-color: #ffffff;
+            color: #0d1117;
+            padding: 0.8rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .shop-btn:hover {
+            background-color: #00BCD4;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 188, 212, 0.3);
+        }
+
+        .hero-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            perspective: 1000px;
+        }
+
+        .hex-image {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            border: 2px solid #00BCD4;
+            border-radius: 50%;
+            overflow: hidden;
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 0 0 30px rgba(0, 188, 212, 0.3);
+        }
+
+        .hex-image:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .hex-image:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        .hex-image:nth-child(4) {
+            animation-delay: 1.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Products Section */
+        .products {
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .products h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #00BCD4;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-bottom: 2rem;
+        }
+
+        .product-card {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            border-color: #00BCD4;
+            box-shadow: 0 0 20px rgba(0, 188, 212, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background-color: #2a2a2a;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            text-align: left;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #00BCD4;
+        }
+
+        .product-desc {
+            font-size: 0.9rem;
+            color: #b0b0b0;
+            margin-bottom: 1rem;
+        }
+
+        .order-btn {
+            width: 100%;
+            background-color: #00BCD4;
+            color: #0d1117;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .order-btn:hover {
+            background-color: #00a8c4;
+            box-shadow: 0 5px 15px rgba(0, 188, 212, 0.3);
+        }
+
+        .view-all-btn {
+            background-color: #00BCD4;
+            color: #0d1117;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .view-all-btn:hover {
+            background-color: #00a8c4;
+        }
+
+        /* Reviews Section */
+        .reviews {
+            padding: 3rem 2rem;
+            background-color: #1a1a1a;
+            text-align: center;
+        }
+
+        .reviews-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: #e0e0e0;
+        }
+
+        .review-avatars {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00BCD4, #0d1117);
+            border: 2px solid #00BCD4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00BCD4;
+            font-weight: bold;
+        }
+
+        .rating {
+            color: #00BCD4;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0d1117;
+            border-top: 1px solid #00BCD4;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #00BCD4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00BCD4;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background-color: #00BCD4;
+            color: #0d1117;
+        }
+
+        .footer-content {
+            color: #b0b0b0;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 2rem 1rem;
+                min-height: auto;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-images {
+                grid-template-columns: 1fr 1fr;
+                margin-top: 2rem;
+            }
+
+            nav {
+                gap: 1rem;
+                font-size: 0.8rem;
+            }
+
+            .auth-buttons {
+                gap: 0.5rem;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .logo {
+                flex: 1 1 100%;
+            }
+
+            nav {
+                flex: 1 1 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="index.html" class="logo">✨ GlowLilly_</a>
+        <nav>
+            <a href="index.html" class="active">Home</a>
+            <a href="pages/products.html">Products</a>
+            <a href="pages/about.html">About Us</a>
+            <a href="#contact">Contact Us</a>
+        </nav>
+        <div class="auth-buttons">
+            <a href="pages/auth.html" class="user-icon-link" title="Login / Sign Up">👤</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Discover Our Unique Luxury Ornaments & Fashion Collection</h1>
+            <p>Immerse yourself in elegance with our exclusive ornaments collection. Each piece is meticulously crafted, combining timeless designs with modern sophistication. Shine Bright, Wear Right!</p>
+            <a href="pages/products.html" class="shop-btn">Shop Now</a>
+        </div>
+        <div class="hero-images">
+            <div class="hex-image">
+                <div style="width:100%; height:100%; background: linear-gradient(135deg, #00BCD4, #0d1117); display:flex; align-items:center; justify-content:center; color:#fff; font-size:3rem;">💎</div>
+            </div>
+            <div class="hex-image">
+                <div style="width:100%; height:100%; background: linear-gradient(135deg, #0d1117, #00BCD4); display:flex; align-items:center; justify-content:center; color:#fff; font-size:3rem;">👑</div>
+            </div>
+            <div class="hex-image">
+                <div style="width:100%; height:100%; background: linear-gradient(135deg, #00BCD4, #0d1117); display:flex; align-items:center; justify-content:center; color:#fff; font-size:3rem;">✨</div>
+            </div>
+            <div class="hex-image">
+                <div style="width:100%; height:100%; background: linear-gradient(135deg, #0d1117, #00BCD4); display:flex; align-items:center; justify-content:center; color:#fff; font-size:3rem;">🌟</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="products" id="products">
+        <h2>Featured Products</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-image">💍</div>
+                <div class="product-info">
+                    <div class="product-name">Metal Chura</div>
+                    <div class="product-desc">Premium metal chura - Rs. 200/Dozen</div>
+                    <button class="order-btn" onclick="orderWhatsApp('Metal Chura')">Order on WhatsApp</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">👑</div>
+                <div class="product-info">
+                    <div class="product-name">Royal Tiara</div>
+                    <div class="product-desc">Sari Set Chura - Rs. 360/Set</div>
+                    <button class="order-btn" onclick="orderWhatsApp('Sari Set Chura')">Order on WhatsApp</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">💎</div>
+                <div class="product-info">
+                    <div class="product-name">Diamond Bracelet</div>
+                    <div class="product-desc">Premium bracelet - Rs. 450/pc</div>
+                    <button class="order-btn" onclick="orderWhatsApp('Diamond Bracelet')">Order on WhatsApp</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">✨</div>
+                <div class="product-info">
+                    <div class="product-name">Kundan Jhumka</div>
+                    <div class="product-desc">Traditional kundan jhumka - Rs. 400/pc</div>
+                    <button class="order-btn" onclick="orderWhatsApp('Kundan Jhumka')">Order on WhatsApp</button>
+                </div>
+            </div>
+        </div>
+        <a href="pages/products.html" class="view-all-btn">View All Products →</a>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="background-color: #1a1a1a; padding: 3rem 2rem; text-align: center; border-top: 1px solid #00BCD4;">
+        <h2 style="font-size: 2rem; color: #00BCD4; margin-bottom: 1.5rem;">Get In Touch With Us</h2>
+        <p style="color: #b0b0b0; margin-bottom: 2rem;">Have questions? We'd love to hear from you! Contact us via WhatsApp or email.</p>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; margin-bottom: 2rem;">
+            <div style="background-color: #2a2a2a; padding: 1.5rem; border-radius: 8px; border: 1px solid #333;">
+                <div style="font-size: 2rem; margin-bottom: 0.8rem;">📱</div>
+                <h3 style="color: #00BCD4; margin-bottom: 0.5rem;">WhatsApp</h3>
+                <p style="color: #b0b0b0; margin-bottom: 1rem;">977-9702095764</p>
+                <button onclick="contactWhatsApp()" style="background-color: #25D366; color: white; padding: 0.8rem 1.5rem; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; transition: all 0.3s ease;">Message Us</button>
+            </div>
+            <div style="background-color: #2a2a2a; padding: 1.5rem; border-radius: 8px; border: 1px solid #333;">
+                <div style="font-size: 2rem; margin-bottom: 0.8rem;">📧</div>
+                <h3 style="color: #00BCD4; margin-bottom: 0.5rem;">Email</h3>
+                <p style="color: #b0b0b0; margin-bottom: 1rem;">glowlilly.1@gmail.com</p>
+                <a href="mailto:glowlilly.1@gmail.com" style="color: #00BCD4; text-decoration: none; font-weight: bold;">Send Email →</a>
+            </div>
+            <div style="background-color: #2a2a2a; padding: 1.5rem; border-radius: 8px; border: 1px solid #333;">
+                <div style="font-size: 2rem; margin-bottom: 0.8rem;">🕐</div>
+                <h3 style="color: #00BCD4; margin-bottom: 0.5rem;">Business Hours</h3>
+                <p style="color: #b0b0b0; margin-bottom: 0.5rem;">Mon-Fri: 10 AM - 6 PM<br>Sat-Sun: 11 AM - 4 PM</p>
+                <p style="color: #888; font-size: 0.85rem;">Gorkha, Nepal</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews">
+        <div class="reviews-title">Our Happy Customers</div>
+        <div class="review-avatars">
+            <div class="avatar">A</div>
+            <div class="avatar">R</div>
+            <div class="avatar">S</div>
+            <div class="avatar">K</div>
+        </div>
+        <div class="rating">⭐⭐⭐⭐⭐ 4.8/5 (120+ Reviews)</div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p style="color: #00BCD4; font-size: 1.1rem;">GlowLilly_ - Shine Bright, Wear Right</p>
+        <p style="margin: 0.5rem 0;">Premium Ornaments & Fashion</p>
+        <div class="social-links">
+            <a href="#" class="social-icon">f</a>
+            <a href="#" class="social-icon">in</a>
+            <a href="#" class="social-icon">ig</a>
+            <a href="#" class="social-icon">yt</a>
+        </div>
+        <div class="footer-content">
+            <p>📱 Contact: Message us on WhatsApp</p>
+            <p>🚚 Delivery: Within 3 Days | 📦 Free Shipping on orders above Rs. 500</p>
+            <p>&copy; 2025 GlowLilly_. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function orderWhatsApp(productName) {
+            // IMPORTANT: Change this to YOUR actual WhatsApp number
+            const whatsappNumber = "9779702095764";
+            const message = `Hi GlowLilly_! I want to order: ${productName}. Please provide details and pricing.`;
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            
+            console.log("Opening WhatsApp:", whatsappURL);
+            window.open(whatsappURL, '_blank');
+        }
+
+        function contactWhatsApp() {
+            // IMPORTANT: Change this to YOUR actual WhatsApp number
+            const whatsappNumber = "9779702095764";
+            const message = "Hi GlowLilly_! I have a question about your products. Can you help me?";
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            
+            console.log("Opening WhatsApp:", whatsappURL);
+            window.open(whatsappURL, '_blank');
+        }
+
+        // Smooth scroll for Contact Us link
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactLinks = document.querySelectorAll('a[href="#contact"]');
+            contactLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const contactSection = document.getElementById('contact');
+                    if (contactSection) {
+                        contactSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

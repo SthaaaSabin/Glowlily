@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - GlowLilly_ | Shine Bright, Wear Right</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0d1117;
+            color: #e0e0e0;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #1a1a1a;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #00BCD4;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #00BCD4;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: #00BCD4;
+        }
+
+        nav a.active {
+            color: #00BCD4;
+            border-bottom: 2px solid #00BCD4;
+            padding-bottom: 0.5rem;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .login-btn, .signup-btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .login-btn {
+            background-color: transparent;
+            color: #e0e0e0;
+            border: 1px solid #e0e0e0;
+        }
+
+        .login-btn:hover {
+            background-color: #00BCD4;
+            color: #0d1117;
+            border-color: #00BCD4;
+        }
+
+        .signup-btn {
+            background-color: #00BCD4;
+            color: #0d1117;
+            font-weight: bold;
+        }
+
+        .signup-btn:hover {
+            background-color: #00a8c4;
+        }
+
+        .user-icon-link {
+            font-size: 1.5rem;
+            text-decoration: none;
+            color: #00BCD4;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .user-icon-link:hover {
+            transform: scale(1.2);
+            color: #00a8c4;
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 3rem 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            border-bottom: 1px solid #00BCD4;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #00BCD4;
+        }
+
+        .page-header p {
+            color: #b0b0b0;
+            font-size: 1rem;
+        }
+
+        /* About Content */
+        .about-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Section */
+        .about-section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background-color: #1a1a1a;
+            border-left: 4px solid #00BCD4;
+            border-radius: 8px;
+        }
+
+        .about-section h2 {
+            font-size: 1.8rem;
+            color: #00BCD4;
+            margin-bottom: 1rem;
+        }
+
+        .about-section p {
+            color: #b0b0b0;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        /* Our Story */
+        .story-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .story-text {
+            color: #b0b0b0;
+            line-height: 1.8;
+        }
+
+        .story-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #00BCD4, #0d1117);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        /* Why Choose Us */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .why-card {
+            background-color: #2a2a2a;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #333;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .why-card:hover {
+            border-color: #00BCD4;
+            box-shadow: 0 0 15px rgba(0, 188, 212, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .why-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .why-card h3 {
+            color: #00BCD4;
+            margin-bottom: 0.8rem;
+        }
+
+        .why-card p {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+        }
+
+        /* Values */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .value-item {
+            background-color: #2a2a2a;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 3px solid #00BCD4;
+        }
+
+        .value-item h3 {
+            color: #00BCD4;
+            margin-bottom: 0.5rem;
+        }
+
+        .value-item p {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .testimonial-card {
+            background-color: #2a2a2a;
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+
+        .stars {
+            color: #FFD700;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            color: #b0b0b0;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            color: #00BCD4;
+            font-weight: bold;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            background-color: #00BCD4;
+            color: #0d1117;
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+
+        .cta-button:hover {
+            background-color: #00a8c4;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 188, 212, 0.3);
+        }
+
+        /* Contact Section at Bottom */
+        .contact-section {
+            background-color: #1a1a1a;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid #00BCD4;
+            margin-top: 3rem;
+        }
+
+        .contact-section h2 {
+            font-size: 2rem;
+            color: #00BCD4;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-item {
+            padding: 1.5rem;
+            background-color: #2a2a2a;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+
+        .contact-item-icon {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .contact-item h3 {
+            color: #00BCD4;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item p {
+            color: #b0b0b0;
+        }
+
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #20ba58;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0d1117;
+            border-top: 1px solid #00BCD4;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #00BCD4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00BCD4;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background-color: #00BCD4;
+            color: #0d1117;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .logo {
+                flex: 1 1 100%;
+            }
+
+            nav {
+                flex: 1 1 100%;
+                gap: 1rem;
+                font-size: 0.8rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .story-content {
+                grid-template-columns: 1fr;
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="../index.html" class="logo">✨ GlowLilly_</a>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../pages/products.html">Products</a>
+            <a href="about.html" class="active">About Us</a>
+            <a href="#contact">Contact Us</a>
+        </nav>
+        <div class="auth-buttons">
+            <a href="auth.html" class="user-icon-link" title="Login / Sign Up">👤</a>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>About GlowLilly_</h1>
+        <p>Shine Bright, Wear Right - Your Luxury Ornament & Fashion Destination</p>
+    </section>
+
+    <!-- About Content -->
+    <section class="about-container">
+        <!-- Our Story -->
+        <div class="about-section">
+            <h2>✨ Our Story</h2>
+            <div class="story-content">
+                <div class="story-text">
+                    <p>
+                        GlowLilly_ was born from a passion for creating beautiful, handcrafted ornaments and fashion pieces that make you feel exceptional. What started as a small dream in 2023 has grown into a thriving community of customers who believe in quality, elegance, and self-expression.
+                    </p>
+                    <p>
+                        We believe that every piece should tell a story and every customer deserves to shine bright. Our journey is about bringing timeless elegance with modern sophistication to your wardrobe.
+                    </p>
+                    <p>
+                        Today, GlowLilly_ stands as a symbol of premium craftsmanship, innovative designs, and customer-centric service. We're not just selling ornaments; we're selling confidence and style.
+                    </p>
+                </div>
+                <div class="story-image">
+                    ✨
+                </div>
+            </div>
+        </div>
+
+        <!-- Our Mission -->
+        <div class="about-section">
+            <h2>🎯 Our Mission</h2>
+            <p style="font-size: 1.2rem; color: #00BCD4; font-weight: bold;">
+                "To provide premium, customizable ornaments and fashion items that empower individuals to express their unique style while delivering exceptional quality and service within 3 days."
+            </p>
+            <p>
+                Every product is crafted with meticulous attention to detail. We understand that our customers don't just want products - they want experiences, quality, and reliability. That's why we've built our entire process around their needs.
+            </p>
+        </div>
+
+        <!-- Why Choose Us -->
+        <div class="about-section">
+            <h2>💎 Why Choose GlowLilly_?</h2>
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">⚡</div>
+                    <h3>Fast Delivery</h3>
+                    <p>Get your orders within 3 days. We believe in quick turnaround without compromising quality.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">✨</div>
+                    <h3>Premium Quality</h3>
+                    <p>Handcrafted pieces using high-quality materials. Each item is inspected before delivery.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">🎨</div>
+                    <h3>Full Customization</h3>
+                    <p>Get exactly what you want. Choose colors, sizes, designs, and materials. Your vision, our creation.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">💬</div>
+                    <h3>Direct Communication</h3>
+                    <p>Order directly via WhatsApp. No middlemen, direct conversation with our team.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">📦</div>
+                    <h3>Free Shipping</h3>
+                    <p>Free shipping on all orders above Rs. 500. Fast and secure delivery.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">❤️</div>
+                    <h3>Customer Care</h3>
+                    <p>Your satisfaction is our priority. We handle special requests and modifications with care.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Our Values -->
+        <div class="about-section">
+            <h2>🌟 Our Core Values</h2>
+            <div class="values-grid">
+                <div class="value-item">
+                    <h3>Quality</h3>
+                    <p>We never compromise on quality. Every piece meets our high standards before reaching you.</p>
+                </div>
+                <div class="value-item">
+                    <h3>Authenticity</h3>
+                    <p>We are transparent about our products and process. What you see is what you get.</p>
+                </div>
+                <div class="value-item">
+                    <h3>Innovation</h3>
+                    <p>We continuously evolve our designs to stay current with fashion trends while maintaining elegance.</p>
+                </div>
+                <div class="value-item">
+                    <h3>Reliability</h3>
+                    <p>We deliver on our promises - on time, every time, without compromises.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Testimonials -->
+        <div class="about-section">
+            <h2>💬 What Our Customers Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <div class="testimonial-text">
+                        "GlowLilly_ pieces are absolutely gorgeous! The customization options made it perfect for my special occasion. Highly recommended!"
+                    </div>
+                    <div class="testimonial-author">- Aisha (Kathmandu)</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <div class="testimonial-text">
+                        "Fast delivery, excellent quality, and amazing customer service. I've become a regular customer!"
+                    </div>
+                    <div class="testimonial-author">- Ravi (Pokhara)</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <div class="testimonial-text">
+                        "The attention to detail in their work is incredible. Each piece feels premium and elegant. Worth every penny!"
+                    </div>
+                    <div class="testimonial-author">- Priya (Chitwan)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div style="text-align: center; margin-top: 2rem;">
+            <p style="color: #b0b0b0; margin-bottom: 1rem;">Ready to shine bright with GlowLilly_?</p>
+            <a href="../pages/products.html" class="cta-button">Browse Our Collection</a>
+        </div>
+    </section>
+
+    <!-- Contact Section (Same on all pages) -->
+    <section class="contact-section" id="contact">
+        <h2>Get In Touch With Us</h2>
+        <p style="color: #b0b0b0; margin-bottom: 2rem;">Have questions? We'd love to hear from you! Contact us via WhatsApp or visit our office.</p>
+        
+        <div class="contact-info">
+            <div class="contact-item">
+                <div class="contact-item-icon">📱</div>
+                <h3>WhatsApp</h3>
+                <p>977-9702095764</p>
+                <button class="whatsapp-btn" onclick="contactWhatsApp()">Message Us</button>
+            </div>
+            <div class="contact-item">
+                <div class="contact-item-icon">📧</div>
+                <h3>Email</h3>
+                <p>glowlilly@gmail.com</p>
+                <a href="mailto:glowlilly@email.com" style="color: #00BCD4; text-decoration: none; font-weight: bold;"></a>
+            </div>
+            <div class="contact-item">
+                <div class="contact-item-icon">🕐</div>
+                <h3>Business Hours</h3>
+                <p>Mon-Fri: 10 AM - 6 PM<br>Sat-Sun: 11 AM - 4 PM</p>
+                <p style="color: #888; font-size: 0.85rem; margin-top: 0.5rem;">Gorkha, Nepal</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p style="color: #00BCD4; font-size: 1.1rem;">GlowLilly_ - Shine Bright, Wear Right</p>
+        <p style="margin: 0.5rem 0;">Premium Ornaments & Fashion</p>
+        <div class="social-links">
+            <a href="#" class="social-icon">f</a>
+            <a href="#" class="social-icon">in</a>
+            <a href="#" class="social-icon">ig</a>
+            <a href="#" class="social-icon">yt</a>
+        </div>
+        <div style="margin-top: 1.5rem; color: #b0b0b0; font-size: 0.9rem;">
+            <p>&copy; 2025 GlowLilly_. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function contactWhatsApp() {
+            const whatsappNumber = "9779702095764"; // Replace with actual number
+            const message = "Hi GlowLilly_! I have a question about your products. Can you help me?";
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            window.open(whatsappURL, '_blank');
+        }
+
+        // Smooth scroll for Contact Us link
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactLinks = document.querySelectorAll('a[href="#contact"]');
+            contactLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const contactSection = document.getElementById('contact');
+                    if (contactSection) {
+                        contactSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
